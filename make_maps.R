@@ -5,6 +5,7 @@ require(ggplot2)
 require(ggmap)
 require(htmlwidgets)
 library(ggthemes)
+library(ggshadow)
 
 ward_29 <- read_sf(GET("http://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Allegheny_County_Election_Districts/FeatureServer/0/query?where=WARD_1%3D29+AND+MUNICODE_1+%3D+188&objectIds=&geometry=&geometryType=esriGeometryEnvelope&inSR=&spatialRel=esriSpatialRelIntersects&resultType=none&distance=0.0&units=esriSRUnit_Meter&outDistance=&relationParam=&returnGeodetic=false&outFields=*&returnGeometry=true&returnCentroid=false&returnEnvelope=false&featureEncoding=esriDefault&multipatchOption=xyFootprint&maxAllowableOffset=&geometryPrecision=&outSR=&defaultSR=&datumTransformation=&applyVCSProjection=false&returnIdsOnly=false&returnUniqueIdsOnly=false&returnCountOnly=false&returnExtentOnly=false&returnQueryGeometry=false&returnDistinctValues=false&cacheHint=false&collation=&orderByFields=&groupByFieldsForStatistics=&returnAggIds=false&outStatistics=&having=&resultOffset=&resultRecordCount=&returnZ=false&returnM=false&returnTrueCurves=false&returnExceededLimitFeatures=true&quantizationParameters=&sqlFormat=none&f=pgeojson&token=")) %>%
   st_transform(4326)
@@ -41,18 +42,17 @@ ward_centroids <- st_centroid(ward_29)
 ggmap(base_map) +
   geom_sf(data = ward_29,
           fill = NA, 
-          color = "lightblue", 
+          color = "orange", 
           linewidth = 1.5,
           inherit.aes = FALSE) +
   geom_sf_text(
     data = ward_centroids,
     aes(label = DISTRICT_1),
-    color = "darkred",
-    size = 4,            # adjust text size
+    color = "orange",
+    size = 5,            # adjust text size
     fontface = "bold",
     inherit.aes = FALSE) +
   theme_map()
-
 
 ggsave(
   filename = "ward_29_map.pdf",
