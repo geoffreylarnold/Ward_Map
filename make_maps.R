@@ -63,7 +63,7 @@ m <- leaflet(ward_29) %>%
 
 m
 
-saveWidget(m, file="./ward_map/index.html")
+saveWidget(m, file="./docs/index.html")
 
 bb <- st_bbox(ward_29)
 
