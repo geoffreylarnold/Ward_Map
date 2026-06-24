@@ -18,7 +18,7 @@ m <- leaflet(ward_29) %>%
     popup = ~paste("District:", DISTRICT_1)
   )
 
-saveWidget(m, file="index.html")
+saveWidget(m, file="/ward_map/index.html")
 
 bb <- st_bbox(ward_29)
 
