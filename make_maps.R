@@ -15,7 +15,7 @@ gs4_auth(
 
 ward_deets <- read_sheet("https://docs.google.com/spreadsheets/d/19jPnxOodMSNWmDcfTcxzi4ZPrDzQorMKiAPcfvXFGZY/") %>%
   filter(startsWith(Precinct, "W29")) %>%
-  select(!c(`...5`, Key)) %>%
+  select(!c(`...6`, Key)) %>%
   mutate(DISTRICT_1 = str_replace(Precinct, "W29 D", ""),
          DISTRICT_1 = as.integer(DISTRICT_1),
          male_filled = case_when(is.na(Male) ~ 0,
@@ -51,6 +51,8 @@ pal <- colorFactor(
   domain = ward_29$color
 )
 
+ward_cent <- st_point_on_surface(ward_29)
+
 m <- leaflet(ward_29) %>%
   addTiles() %>%
   addPolygons(
@@ -59,7 +61,13 @@ m <- leaflet(ward_29) %>%
     fillOpacity = 0.55,
     fillColor = ~pal(color),
     popup = ~paste(text)
-  )
+  ) %>%
+  addLabelOnlyMarkers(data = ward_cent,
+                      label = ~DISTRICT_1,
+                      labelOptions = labelOptions(noHide = TRUE,
+                                                  direction = 'top', 
+                                                  textOnly = TRUE,
+                                                  direction = "center"))
 
 m
 
