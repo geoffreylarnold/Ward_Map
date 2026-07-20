@@ -56,7 +56,8 @@ ward_cent <- st_point_on_surface(ward_29)
 m <- leaflet(ward_29) %>%
   addTiles(
     urlTemplate = "https://tiles.arcgis.com/tiles/vdNDkVykv9vEWFX4/arcgis/rest/services/Basemap_Raster_v4p0/MapServer/WMTS/tile/1.0.0/Basemap_Raster_v4p0/default/default028mm/{z}/{y}/{x}.png",
-    options = tileOptions(tileSize = 256, minZoom = 9, maxZoom = 19)
+    options = tileOptions(tileSize = 256, minZoom = 9, maxZoom = 19),
+    attribution = "Allegheny County GIS Division"
   ) %>%
   addPolygons(
     color = "black",
