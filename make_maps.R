@@ -54,7 +54,10 @@ pal <- colorFactor(
 ward_cent <- st_point_on_surface(ward_29)
 
 m <- leaflet(ward_29) %>%
-  addTiles() %>%
+  addTiles(
+    urlTemplate = "https://tiles.arcgis.com/tiles/vdNDkVykv9vEWFX4/arcgis/rest/services/Basemap_Raster_v4p0/MapServer/WMTS/tile/1.0.0/Basemap_Raster_v4p0/default/default028mm/{z}/{y}/{x}.png",
+    options = tileOptions(tileSize = 256, minZoom = 9, maxZoom = 19)
+  ) %>%
   addPolygons(
     color = "black",
     opacity = 1,
@@ -65,7 +68,6 @@ m <- leaflet(ward_29) %>%
   addLabelOnlyMarkers(data = ward_cent,
                       label = ~DISTRICT_1,
                       labelOptions = labelOptions(noHide = TRUE,
-                                                  direction = 'top', 
                                                   textOnly = TRUE,
                                                   direction = "center"))
 
